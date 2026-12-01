@@ -31,7 +31,7 @@ Each module is a Git submodule in `software/`, fixed at the tag or commit shown.
 | [sc-nsforest-qc-nf, retina run](https://github.com/NIH-NLM/sc-nsforest-qc-nf/tree/retina-run-v1.0) | Anne Deslattes Mays | tag `retina-run-v1.0` | `93d10d366659d2114159983b69a42426960d6c81` | Processes the Li retina dataset |
 | [To be completed] | Matt Diller | [tag] | [commit] | [purpose] |
 | [To be completed] | Raymond LeClair | [tag] | [commit] | [purpose] |
-| [To be completed] | William Spear | [tag] | [commit] | [purpose] |
+| [nlm-ckn-ui](https://github.com/NIH-NLM/nlm-ckn-ui) | William Spear | tag `v1.8.0-rc.2` | `8e2ac3733f39af156948074cee4af78f805c0ab8` | Web interface for searching, browsing, and querying the knowledge network, including the workflow presets for the use cases |
 
 To add a module, use [`git submodule add`](https://git-scm.com/docs/git-submodule), check out the tag inside it, and open a pull request.
 
@@ -62,7 +62,11 @@ The h5ad input files are publicly available. Their URLs are listed in `[file nam
 
 ## User interface
 
-[William Spear to complete: repositories, tags, commits, and purpose.]
+- **Repository:** [nlm-ckn-ui](https://github.com/NIH-NLM/nlm-ckn-ui)
+- **Tag:** `v1.8.0-rc.2`
+- **Commit:** `8e2ac3733f39af156948074cee4af78f805c0ab8`
+
+The web interface at [nlm-ckn.org](https://nlm-ckn.org): a Django API over the ArangoDB knowledge network and a React front end. It provides search, a page for each node, interactive graph views, and a workflow builder whose presets run the use cases described in the paper. It is built against dataset release `v1.8.0-rc.10`, recorded in its `ETL_VERSION` file.
 
 ## Citation
 
