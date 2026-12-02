@@ -30,7 +30,7 @@ Each module is a Git submodule in `software/`, fixed at the tag or commit shown.
 | [sc-nsforest-qc-nf, neocortex run](https://github.com/NIH-NLM/sc-nsforest-qc-nf/tree/neocortex-run-v1.0) | Anne Deslattes Mays | tag `neocortex-run-v1.0` | `5f2f0f3031c6a40beea98b24e08c1d53e54745ca` | Processes the Jorstad neocortex dataset |
 | [sc-nsforest-qc-nf, retina run](https://github.com/NIH-NLM/sc-nsforest-qc-nf/tree/retina-run-v1.0) | Anne Deslattes Mays | tag `retina-run-v1.0` | `93d10d366659d2114159983b69a42426960d6c81` | Processes the Li retina dataset |
 | [To be completed] | Matt Diller | [tag] | [commit] | [purpose] |
-| [To be completed] | Raymond LeClair | [tag] | [commit] | [purpose] |
+| [nlm-ckn-etl](https://github.com/NIH-NLM/nlm-ckn-etl) | Raymond LeClair | tag `v1.8.0-rc.10` | `86a91e6ed74f5dc7192fc2d60c9d8570cf46242d` | Combines workflow results, source ontologies, and external data into the knowledge network's graph database |
 | [nlm-ckn-ui](https://github.com/NIH-NLM/nlm-ckn-ui) | William Spear | tag `v1.8.0-rc.2` | `8e2ac3733f39af156948074cee4af78f805c0ab8` | Web interface for searching, browsing, and querying the knowledge network, including the workflow presets for the use cases |
 
 To add a module, use [`git submodule add`](https://git-scm.com/docs/git-submodule), check out the tag inside it, and open a pull request.
@@ -50,7 +50,7 @@ The h5ad input files are publicly available. Their URLs are listed in `[file nam
 
 1. `cellxgene-harvester` resolves tissue, disease, and age to ontology identifiers and writes them to JSON files. It uses these files to select datasets.
 2. `sc-nsforest-qc-nf` uses the same JSON files to filter cells. It then runs NS-Forest and `scsilhouette`.
-3. Workflow results are the input to the ETL process. [Raymond LeClair to describe.]
+3. Workflow results are the input to the ETL process. `nlm-ckn-etl` takes them as a release archive from the `nlm-ckn` repository and loads them, with ontologies and external data, into an ArangoDB graph database.
 
 ## Database schema
 
@@ -58,7 +58,18 @@ The h5ad input files are publicly available. Their URLs are listed in `[file nam
 
 ## Extract, transform, load (ETL) and deployment
 
-[Raymond LeClair to complete: repositories, tags, commits, and purpose.]
+[`nlm-ckn-etl`](https://github.com/NIH-NLM/nlm-ckn-etl), in `software/nlm-ckn-etl`, builds the knowledge network's graph database. The [Modules](#modules) table gives its tag and commit. It contains Java code that loads ontologies and builds the graphs, and Python code that fetches external data and creates subject-predicate-object triples.
+
+For a release, the pipeline:
+
+1. Downloads and extracts the release archive of workflow results. [`release.json`](https://github.com/NIH-NLM/nlm-ckn-etl/blob/v1.8.0-rc.10/release.json) names the archive and its tag.
+2. Fetches external data, or reuses cached data. Sources include CELLxGENE, Open Targets, NCBI Gene, UniProt, and HuBMAP.
+3. Builds the database in three phases:
+   1. Loads the source ontologies into ArangoDB.
+   2. Creates triples from the workflow results, cell type mappings to the Cell Ontology, and external data, then loads them into the graph.
+   3. Builds the phenotype subgraph and saves the final ArangoDB dump.
+
+**Deployment:** Publishing a GitHub release of `nlm-ckn-etl` runs the tests, builds Docker images, and submits an AWS Batch job that runs the full pipeline. See the [module README](https://github.com/NIH-NLM/nlm-ckn-etl/blob/v1.8.0-rc.10/README.md) for setup and usage.
 
 ## User interface
 
