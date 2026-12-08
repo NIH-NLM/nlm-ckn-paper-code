@@ -29,7 +29,7 @@ Each module is a Git submodule in `software/`, fixed at the tag or commit shown.
 | [sc-nsforest-qc-nf](https://github.com/NIH-NLM/sc-nsforest-qc-nf) | Anne Deslattes Mays | tag `v1.0` | `d1fae1bafdd0b3d76b0bc2069e6df63f7aba19c6` | Runs NS-Forest marker gene discovery and silhouette quality control across datasets |
 | [sc-nsforest-qc-nf, neocortex run](https://github.com/NIH-NLM/sc-nsforest-qc-nf/tree/neocortex-run-v1.0) | Anne Deslattes Mays | tag `neocortex-run-v1.0` | `5f2f0f3031c6a40beea98b24e08c1d53e54745ca` | Processes the Jorstad neocortex dataset |
 | [sc-nsforest-qc-nf, retina run](https://github.com/NIH-NLM/sc-nsforest-qc-nf/tree/retina-run-v1.0) | Anne Deslattes Mays | tag `retina-run-v1.0` | `93d10d366659d2114159983b69a42426960d6c81` | Processes the Li retina dataset |
-| [To be completed] | Matt Diller | [tag] | [commit] | [purpose] |
+| [ckn-schema](https://github.com/NIH-NLM/nlm-ckn-schema) | Matt Diller | tag 'v1.0' | `0af7a52c157371490c53f9b1fe21c9916001ef87` | schema for the nlm-ckn - defines structure of knowledge graph and basis for ETL |
 | [nlm-ckn-etl](https://github.com/NIH-NLM/nlm-ckn-etl) | Raymond LeClair | tag `v1.8.0-rc.10` | `86a91e6ed74f5dc7192fc2d60c9d8570cf46242d` | Combines workflow results, source ontologies, and external data into the knowledge network's graph database |
 | [nlm-ckn-ui](https://github.com/NIH-NLM/nlm-ckn-ui) | William Spear | tag `v1.8.0-rc.2` | `8e2ac3733f39af156948074cee4af78f805c0ab8` | Web interface for searching, browsing, and querying the knowledge network, including the workflow presets for the use cases |
 
@@ -54,7 +54,8 @@ The h5ad input files are publicly available. Their URLs are listed in `[file nam
 
 ## Database schema
 
-[Matt Diller to complete: repository, tag, commit, and purpose.]
+[`ckn-schema`](https://github.com/NIH-NLM/nlm-ckn-schema) in `software/ckn-schema` forms the foundation of the nlm-ckn graph database.  The [Modules](#modules) table gives its tag and commit.  The nlm-ckn-schema is a [LinkML](https://linkml.io) data model for cell phenotypes and biological entities.  The schema is defined in ckn-schema.yaml. Pydantic models, SHACL shapes, and JSON Schema are generated from it at build time.
+
 
 ## Extract, transform, load (ETL) and deployment
 

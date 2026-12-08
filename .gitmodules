@@ -16,3 +16,6 @@
 [submodule "software/nlm-ckn-etl"]
 	path = software/nlm-ckn-etl
 	url = https://github.com/NIH-NLM/nlm-ckn-etl
+[submodule "software/ckn-schema"]
+	path = software/ckn-schema
+	url = https://github.com/NIH-NLM/nlm-ckn-schema
