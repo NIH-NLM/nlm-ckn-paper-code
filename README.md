@@ -82,8 +82,7 @@ The web interface at [nlm-ckn.org](https://nlm-ckn.org): a Django API over the A
 
 ## Citation
 
-If you use this code, please cite the paper: [citation].
-
+If you use this code, please cite the paper:  *A trustworthy semantic knowledge network linking data-driven cell phenotypes to diseases and drugs* [doi:10.64898/2026.10.30.763199](https://www.biorxiv.org/content/10.64898/2026.10.30.763199v1)
 To cite this code, use the version DOI: [DOI].
 
 ## License
