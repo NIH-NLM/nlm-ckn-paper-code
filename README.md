@@ -1,10 +1,10 @@
 # nlm-ckn-paper-code
 
-Code archive for v1.0 of **NLM-CKN: A trustworthy semantic knowledge network linking data-driven cell phenotypes to diseases and drugs**.
+Code archive for v1.0 of **[NLM-CKN](https://nlm-ckn.org)**.
 
 This repository records the exact version of the software used for the paper. Each component is a Git submodule fixed at a specific commit.
 
-- **Paper:** Preprint under screening at bioRxiv. [Add citation and DOI when posted.]
+- **Paper Preprint on bioRxiv :** *A trustworthy semantic knowledge network linking data-driven cell phenotypes to diseases and drugs* [doi:10.64898/2026.10.30.763199](https://www.biorxiv.org/content/10.64898/2026.10.30.763199v1)
 - **Zenodo record:** [10.5281/zenodo.23407775](https://doi.org/10.5281/zenodo.23407775)
 - **Knowledge network:** [nlm-ckn.org](https://nlm-ckn.org)
 
@@ -48,9 +48,9 @@ The h5ad input files are publicly available. Their URLs are listed in `[file nam
 
 ## How the workflows connect
 
-1. `cellxgene-harvester` resolves tissue, disease, and age to ontology identifiers and writes them to JSON files. It uses these files to select datasets.
-2. `sc-nsforest-qc-nf` uses the same JSON files to filter cells. It then runs NS-Forest and `scsilhouette`.
-3. Workflow results are the input to the ETL process. `nlm-ckn-etl` takes them as a release archive from the `nlm-ckn` repository and loads them, with ontologies and external data, into an ArangoDB graph database.
+1. [`cellxgene-harvester`](https://github.com/NIH-NLM/cellxgene-harvester) resolves tissue, disease, and age to ontology identifiers and writes them to JSON files. It uses these files to select datasets.
+2. [`sc-nsforest-qc-nf`](https://github.com/NIH-NLM/sc-nsforest-qc-nf) uses the same JSON files to filter cells. It then runs [`NS-Forest`](https://github.com/NLM-DIR/NSForest) and [`scsilhouette`](https://github.com/NIH-NLM/scsilhouette).
+3. Workflow results are the input to the ETL process. [`nlm-ckn-etl`](https://github.com/NIH-NLM/nlm-ckn-etl) takes them as a release archive from the [`nlm-ckn/data/prod`](https://github.com/NIH-NLM/nlm-ckn/data/prod) directory and loads them, with ontologies and external data, into an ArangoDB graph database.
 
 ## Database schema
 
