@@ -39,12 +39,12 @@ To add a module, use [`git submodule add`](https://git-scm.com/docs/git-submodul
 
 The paper's figures for these two datasets came from earlier analyses, so each dataset has its own documented process. Neither dataset went through the standard filtering used in the main run.
 
-- **Neocortex (Jorstad):** NS-Forest was run on downsampled data. Silhouette scores were computed on each of the 5 superclusters, covering the entire dataset. Earlier work is available at [Zenodo DOI].
+- **Neocortex (Jorstad):** NS-Forest was run on downsampled data. Silhouette scores were computed on each of the 5 superclusters, covering the entire dataset. Earlier work is available at [10.5281/zenodo.13172641].
 - **Retina (Li):** The run follows the 2024 analysis, which preserves the RPE65 result shown in the paper.
 
 ### Data
 
-The h5ad input files are publicly available. Their URLs are listed in `[file name].csv` in the Zenodo record.
+The derived h5ad input files are publicly available. Their URLs are listed in `derived_h5ad_for_download.csv` in the Zenodo record.
 
 ## How the workflows connect
 
@@ -83,8 +83,8 @@ The web interface at [nlm-ckn.org](https://nlm-ckn.org): a Django API over the A
 ## Citation
 
 If you use this code, please cite the paper:  *A trustworthy semantic knowledge network linking data-driven cell phenotypes to diseases and drugs* [doi:10.64898/2026.10.30.763199](https://www.biorxiv.org/content/10.64898/2026.10.30.763199v1)
-To cite this code, use the version DOI: [DOI].
+
 
 ## License
 
-See [LICENSE](LICENSE). Each submodule is covered by the license in its own repository.
+See [LICENSE](LICENSE.md). Each submodule is covered by the license in its own repository.
